@@ -1,0 +1,20 @@
+name: CI/CD Pipeline
+on:
+  push:
+    branches: [ main ]
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Login to Docker Hub
+        run: echo "${{ secrets.DOCKERHUB_TOKEN }}" | docker login -u "sivaranjani1234" --password-stdin
+
+      - name: Build and Push Images
+        run: |
+          docker build -t sivaranjani1234/mean-backend ./crud-dd-task-mean-app/backend
+          docker build -t sivaranjani1234/mean-frontend ./crud-dd-task-mean-app/frontend
+          docker push sivaranjani1234/mean-backend
+          docker push sivaranjani1234/mean-frontend
